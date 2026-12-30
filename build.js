@@ -92,7 +92,7 @@ const TIMES = ['9:00 AM', '9:30 AM', '10:00 AM', '11:30 AM', '1:00 PM', '2:30 PM
 
 const marqueeItem = `<span class="marquee__item">${esc(HEADLINE.highlight)} ${esc(HEADLINE.rest)} <span class="marquee__callout">${esc(HEADLINE.callout)}</span></span>`;
 
-const page = (usps) => `<!DOCTYPE html>
+const page = (slug, usps) => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -126,12 +126,14 @@ const page = (usps) => `<!DOCTYPE html>
 
         <div class="hero__media">
           <div class="glass glass--frame">
-            <!-- VIDEO: swap this placeholder for the real video embed. -->
-            <div class="video" role="img" aria-label="Video placeholder">
-              <span class="video__play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              </span>
+            <!-- VIDEO: dummy clip. Swap for the real video or embed. -->
+            <div class="video">
+              <video class="video__clip" src="../assets/video/${slug}.mp4" poster="../assets/video/poster.jpg" width="1920" height="1080" autoplay muted loop playsinline aria-label="Placeholder video"></video>
               <span class="tag video__tag">Video placeholder</span>
+              <button class="video__toggle" type="button" aria-label="Pause video" data-video-toggle>
+                <svg class="video__icon video__icon--pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+                <svg class="video__icon video__icon--play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg>
+              </button>
             </div>
           </div>
         </div>
@@ -219,6 +221,6 @@ ${usps
 for (const [slug, usps] of Object.entries(PAGES)) {
   const dir = path.join(__dirname, slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), page(usps));
+  fs.writeFileSync(path.join(dir, 'index.html'), page(slug, usps));
   console.log(`built ${slug}/index.html`);
 }
