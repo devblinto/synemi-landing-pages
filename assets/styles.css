@@ -1,0 +1,799 @@
+/* Synemi outreach landing pages. Tokens follow the 2025 brand guide; patterns follow synemi.com. */
+:root {
+  --oxford: #001f3e;
+  --navy-dark: #001428;
+  --ivory: #f6f8ed;
+  --viridian: #00804d;
+  --viridian-deep: #00663e;
+  --viridian-tint: #e3f3e0;
+  --lime: #dbe64c;
+  --lime-soft: #e2eb70;
+  --lime-wash: #ebef96;
+  --royal-deep: #183a73;
+  --royal-light: #3b66ae;
+  --ink-soft: #3d5066;
+  --grey: #878a90;
+  --line: rgba(0, 31, 62, 0.1);
+  --wrap: 1200px;
+  --gutter: 24px;
+  --inset: clamp(16px, 4.9vw, 70px);
+  --radius-card: 50px;
+  --glass: linear-gradient(166.8deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--oxford);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* Glass pill, as used for the nav and CTAs on synemi.com */
+.glass {
+  display: inline-flex;
+  padding: 6px;
+  border: 1px solid #fff;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+
+.glass--frame {
+  display: block;
+  padding: 10px;
+  border-radius: 30px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25), 0 44px 80px -36px rgba(0, 12, 30, 0.7);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: var(--lime);
+  color: var(--oxford);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.019em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--lime-soft);
+}
+
+.btn--lg {
+  min-height: 64px;
+  padding: 16px 40px;
+  font-size: 20px;
+}
+
+/* Placeholder tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.tag--light {
+  background: var(--ivory);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+/* Header */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding-block: 24px;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header__logo img {
+  width: auto;
+  height: 50px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 164px 0 120px;
+  color: #fff;
+  background: linear-gradient(1.43deg, var(--viridian) 49.492%, var(--royal-deep) 98.269%);
+}
+
+.hero__mark {
+  position: absolute;
+  right: -4%;
+  bottom: -34%;
+  width: min(48vw, 720px);
+  max-width: none;
+  color: rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'head media'
+    'cta media';
+  column-gap: 64px;
+  row-gap: 44px;
+}
+
+.hero__headline {
+  grid-area: head;
+  align-self: end;
+  font-size: clamp(40px, 4.6vw, 60px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.0187em;
+  text-transform: uppercase;
+}
+
+.hero__line,
+.hero__callout {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__highlight {
+  color: var(--lime);
+}
+
+.hero__callout {
+  margin-top: 0.08em;
+  font-family: 'Rock Salt', cursive;
+  font-size: 0.94em;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--lime);
+}
+
+.hero__cta {
+  grid-area: cta;
+  align-self: start;
+}
+
+.hero__media {
+  grid-area: media;
+  align-self: center;
+}
+
+.video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #0c1d3a, var(--oxford) 60%, #00331f);
+  overflow: hidden;
+}
+
+.video__play {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--oxford);
+}
+
+.video__tag {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+}
+
+/* Statement: the cream card that follows the hero on synemi.com */
+.statement {
+  padding: 56px var(--inset);
+}
+
+.statement__card {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 104px clamp(24px, 8vw, 140px);
+  border-radius: var(--radius-card);
+  background: var(--ivory);
+}
+
+.statement__text {
+  max-width: 1100px;
+  margin-inline: auto;
+  font-size: clamp(21px, 2.75vw, 38px);
+  font-weight: 600;
+  line-height: 1.27;
+  letter-spacing: -0.024em;
+  text-align: center;
+}
+
+.statement__brand {
+  color: var(--viridian);
+}
+
+/* Differentiators: navy band with lime ribbons */
+.usps {
+  padding: 112px 0;
+  background: var(--navy-dark);
+  color: #fff;
+}
+
+.usps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.usp {
+  padding: 40px 36px 44px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 25px;
+  background: linear-gradient(166.8deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.usp__num {
+  display: block;
+  margin-bottom: 26px;
+  font-family: 'Rock Salt', cursive;
+  font-size: 44px;
+  line-height: 1.2;
+  color: var(--lime);
+}
+
+.usp__lead {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.58;
+  letter-spacing: -0.02em;
+}
+
+.ribbon {
+  padding: 2px 10px;
+  background: var(--lime);
+  color: #001932;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.usp__body {
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.01em;
+}
+
+/* Marquee: scrolling headline over the S mark */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 84px 0;
+  background: var(--ivory);
+}
+
+.marquee__mark {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 250px;
+  transform: translateY(-50%);
+  color: var(--lime-wash);
+}
+
+.marquee__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+.marquee__item {
+  padding-right: 0.7em;
+  font-size: clamp(38px, 5.2vw, 72px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.marquee__callout {
+  font-family: 'Rock Salt', cursive;
+  font-size: 0.78em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--viridian);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Book a call: the blue CTA card */
+.book {
+  padding: 72px var(--inset);
+  scroll-margin-top: 0;
+}
+
+.book__card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 56px;
+  align-items: start;
+  max-width: 1460px;
+  margin-inline: auto;
+  padding: 88px clamp(24px, 6.5vw, 104px);
+  border-radius: var(--radius-card);
+  background: linear-gradient(197.26deg, var(--royal-light) 1.81%, var(--royal-deep) 76.05%);
+  color: #fff;
+}
+
+.book__head {
+  padding-top: 28px;
+}
+
+.book__title {
+  font-size: clamp(38px, 4.2vw, 60px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.024em;
+}
+
+.book__callout {
+  display: block;
+  margin-top: 0.1em;
+  font-family: 'Rock Salt', cursive;
+  font-size: 1.33em;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.book__arrow {
+  width: 58px;
+  margin: 20px 0 0 150px;
+  color: var(--lime);
+  transform: rotate(-28deg);
+}
+
+.cal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 24px 36px;
+  padding: 32px;
+  border-radius: 25px;
+  background: #fff;
+  color: var(--oxford);
+}
+
+.cal__tag {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.cal__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cal__month-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cal__chev {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ivory);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.cal__week,
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cal__week {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--grey);
+}
+
+.cal__cell {
+  aspect-ratio: 1;
+}
+
+.cal__day,
+.cal__time {
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cal__day {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--viridian-tint);
+  color: var(--viridian-deep);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cal__day:hover:not([disabled]) {
+  background: #c7e7c1;
+}
+
+.cal__day[disabled] {
+  background: none;
+  color: var(--grey);
+  font-weight: 400;
+  cursor: default;
+}
+
+.cal__day[aria-pressed='true'] {
+  background: var(--viridian);
+  color: #fff;
+}
+
+.cal__times {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.cal__time {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--viridian);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--viridian-deep);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cal__time:hover {
+  background: var(--viridian-tint);
+}
+
+.cal__time[aria-pressed='true'] {
+  border-color: var(--oxford);
+  background: var(--oxford);
+  color: #fff;
+}
+
+.cal :focus-visible {
+  outline-color: var(--royal-deep);
+}
+
+/* Footer: navy card with rounded top, as on synemi.com */
+.site-footer {
+  padding-inline: var(--inset);
+}
+
+.site-footer__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1460px;
+  margin-inline: auto;
+  padding: 72px clamp(24px, 6.5vw, 104px);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--navy-dark);
+}
+
+.site-footer__card img {
+  width: auto;
+  height: 50px;
+}
+
+.site-footer__link {
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: -0.019em;
+  text-decoration: none;
+}
+
+.site-footer__link:hover {
+  color: var(--lime);
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .hero {
+    padding: 140px 0 96px;
+  }
+
+  .hero__mark {
+    right: -18%;
+    bottom: -12%;
+    width: 78vw;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'media'
+      'cta';
+    row-gap: 40px;
+  }
+
+  .hero__headline {
+    font-size: clamp(40px, 7.4vw, 60px);
+  }
+
+  .hero__media {
+    max-width: 720px;
+  }
+
+  .statement__card {
+    padding-block: 80px;
+  }
+
+  .usps {
+    padding: 88px 0;
+  }
+
+  .usps__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book__card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 72px;
+  }
+
+  .book__head {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding-top: 0;
+  }
+
+  .book__arrow {
+    width: 46px;
+    margin: 0 0 6px;
+    transform: rotate(8deg);
+  }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  :root {
+    --gutter: 20px;
+    --radius-card: 28px;
+  }
+
+  .site-header {
+    padding-block: 16px;
+  }
+
+  .site-header__logo img {
+    height: 38px;
+  }
+
+  .hero {
+    padding: 108px 0 64px;
+  }
+
+  .hero__grid {
+    row-gap: 28px;
+  }
+
+  .hero__headline {
+    font-size: min(36px, 9.2vw);
+  }
+
+  .hero__cta .glass {
+    display: flex;
+  }
+
+  .btn--lg {
+    width: 100%;
+    min-height: 56px;
+    font-size: 18px;
+  }
+
+  .glass--frame {
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .video {
+    border-radius: 16px;
+  }
+
+  .video__play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .video__tag {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .statement {
+    padding: 24px 12px;
+  }
+
+  .statement__card {
+    padding: 56px 24px;
+  }
+
+  .usps {
+    padding: 56px 0;
+  }
+
+  .usps__list {
+    gap: 16px;
+  }
+
+  .usp {
+    padding: 28px 24px 32px;
+    border-radius: 20px;
+  }
+
+  .usp__num {
+    margin-bottom: 16px;
+    font-size: 36px;
+  }
+
+  .usp__lead {
+    font-size: 20px;
+  }
+
+  .marquee {
+    padding: 48px 0;
+  }
+
+  .marquee__mark {
+    left: -40px;
+    width: 150px;
+  }
+
+  .book {
+    padding: 0;
+  }
+
+  .book__card {
+    padding: 56px 20px 64px;
+    border-radius: 0;
+  }
+
+  .book__arrow {
+    width: 38px;
+  }
+
+  .cal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .cal__times {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer {
+    padding-inline: 0;
+  }
+
+  .site-footer__card {
+    padding: 40px 20px;
+    border-radius: 0;
+  }
+
+  .site-footer__card img {
+    height: 36px;
+  }
+
+  .site-footer__link {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee__track {
+    animation: none;
+  }
+
+  .btn,
+  .cal__day,
+  .cal__time {
+    transition: none;
+  }
+}
