@@ -615,6 +615,17 @@ ol {
   color: var(--lime);
 }
 
+/* Small laptop: time slots drop under the calendar so the days keep their size */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .cal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cal__times {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Tablet */
 @media (max-width: 1023px) {
   .hero {
