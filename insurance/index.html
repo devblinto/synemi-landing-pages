@@ -37,6 +37,7 @@
             <!-- VIDEO: dummy clip. Swap for the real video or embed. -->
             <div class="video">
               <video class="video__clip" src="../assets/video/insurance.mp4" poster="../assets/video/insurance.jpg" width="1920" height="1080" autoplay muted loop playsinline aria-label="Placeholder video"></video>
+              <button class="video__open" type="button" aria-label="Watch the video" aria-haspopup="dialog" data-video-open></button>
               <span class="tag video__tag">Video placeholder</span>
               <button class="video__toggle" type="button" aria-label="Pause video" data-video-toggle>
                 <svg class="video__icon video__icon--pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
@@ -171,6 +172,16 @@
       </div>
     </section>
   </main>
+
+  <!-- Plays the hero clip larger, from the start, with sound and controls. script.js copies the source from the hero video. -->
+  <dialog class="lightbox" aria-label="Video" data-lightbox>
+    <div class="lightbox__frame">
+      <button class="lightbox__close" type="button" aria-label="Close video" data-lightbox-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>
+      </button>
+      <video class="lightbox__video" controls playsinline preload="none"></video>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="site-footer__card">
