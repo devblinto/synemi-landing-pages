@@ -111,7 +111,6 @@ const page = (slug, usps) => `<!DOCTYPE html>
       <a class="site-header__logo" href="https://synemi.com/" aria-label="Synemi">
         <img src="${LOGO_WHITE}" alt="Synemi" width="190" height="50">
       </a>
-      <span class="glass"><a class="btn" href="#book">Book a call</a></span>
     </div>
   </header>
 
