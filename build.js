@@ -7,6 +7,14 @@ const path = require('path');
 
 const HEADLINE = { highlight: 'Change', rest: 'is worth', callout: 'celebrating.' };
 
+// Hero headline per page. Attorneys follows Courtney's Figma comment (Dec 2026).
+const HERO = {
+  attorneys: { highlight: 'HOA Management', rest: 'Designed for', callout: 'Attorneys' },
+  insurance: HEADLINE,
+  builders: HEADLINE,
+};
+const headlineText = (h) => `${h.highlight} ${h.rest} ${h.callout}`;
+
 const INTRO =
   'Synemi is the first modern HOA management software platform that replaces the traditional management company with the clarity, transparency and flexibility that make it easy to run communities better.';
 
@@ -98,7 +106,7 @@ const page = (slug, usps) => `<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Synemi | ${esc(HEADLINE.highlight)} ${esc(HEADLINE.rest)} ${esc(HEADLINE.callout)}</title>
+  <title>Synemi | ${esc(headlineText(HERO[slug]))}</title>
   <meta name="description" content="${esc(INTRO)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,8 +127,9 @@ const page = (slug, usps) => `<!DOCTYPE html>
       ${S_MARK('hero__mark')}
       <div class="wrap hero__grid">
         <h1 class="hero__headline">
-          <span class="hero__line"><span class="hero__highlight">${esc(HEADLINE.highlight)}</span> ${esc(HEADLINE.rest)}</span>
-          <span class="hero__callout">${esc(HEADLINE.callout)}</span>
+          <span class="hero__line hero__highlight">${esc(HERO[slug].highlight)}</span>
+          <span class="hero__line">${esc(HERO[slug].rest)}</span>
+          <span class="hero__callout">${esc(HERO[slug].callout)}</span>
         </h1>
 
         <div class="hero__media">
