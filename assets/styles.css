@@ -213,6 +213,11 @@ ol {
   color: var(--lime);
 }
 
+/* Two-word audience names: a little smaller so they fit on one line on phones */
+.hero__callout--long {
+  font-size: 0.82em;
+}
+
 .hero__cta {
   grid-area: cta;
   align-self: start;

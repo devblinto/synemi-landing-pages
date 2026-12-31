@@ -5,18 +5,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const HEADLINE = { highlight: 'Change', rest: 'is worth', callout: 'celebrating.' };
-
-// Hero headline per page. Attorneys follows Courtney's Figma comment (Dec 2026).
-const HERO = {
-  attorneys: { highlight: 'HOA Management', rest: 'Designed for', callout: 'Attorneys' },
-  insurance: HEADLINE,
-  builders: HEADLINE,
-};
-// Headline above the three points: "Why ___ Choose Synemi" (Figma comment, Dec 2026).
-// Attorneys is the reviewer's wording; the other two follow it and need approval.
+// Who each page speaks to. Used in the hero headline and in "Why ___ Choose Synemi" above the
+// three points. "Insurance Pros" is our wording and still needs Courtney's approval.
 const AUDIENCE = { attorneys: 'Attorneys', insurance: 'Insurance Pros', builders: 'Builders' };
 
+// Hero headline: Courtney's Figma comment (Dec 2026) for Attorneys, same pattern on the other two.
+const hero = (slug) => ({ highlight: 'HOA Management', rest: 'Designed for', callout: AUDIENCE[slug] });
 const headlineText = (h) => `${h.highlight} ${h.rest} ${h.callout}`;
 
 const INTRO =
@@ -125,7 +119,7 @@ const page = (slug, usps) => `<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Synemi | ${esc(headlineText(HERO[slug]))}</title>
+  <title>Synemi | ${esc(headlineText(hero(slug)))}</title>
   <meta name="description" content="${esc(INTRO)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,9 +140,9 @@ const page = (slug, usps) => `<!DOCTYPE html>
       ${S_MARK('hero__mark')}
       <div class="wrap hero__grid">
         <h1 class="hero__headline">
-          <span class="hero__line hero__highlight">${esc(HERO[slug].highlight)}</span>
-          <span class="hero__line">${esc(HERO[slug].rest)}</span>
-          <span class="hero__callout">${esc(HERO[slug].callout)}</span>
+          <span class="hero__line hero__highlight">${esc(hero(slug).highlight)}</span>
+          <span class="hero__line">${esc(hero(slug).rest)}</span>
+          <span class="hero__callout${hero(slug).callout.length > 12 ? ' hero__callout--long' : ''}">${esc(hero(slug).callout)}</span>
         </h1>
 
         <div class="hero__media">
