@@ -8,7 +8,7 @@
   --viridian-tint: #e3f3e0;
   --lime: #dbe64c;
   --lime-soft: #e2eb70;
-  --lime-wash: #ebef96;
+  --green-light: #74c465;
   --royal-deep: #183a73;
   --royal-light: #3b66ae;
   --ink-soft: #3d5066;
@@ -50,6 +50,7 @@ svg {
 
 h1,
 h2,
+h3,
 p,
 ol {
   margin: 0;
@@ -301,10 +302,31 @@ ol {
   line-height: 1.27;
   letter-spacing: -0.024em;
   text-align: center;
+  isolation: isolate;   /* keeps the pen circle behind all the text, above the card */
 }
 
 .statement__brand {
   color: var(--viridian);
+}
+
+/* Hand-drawn circle from the synemi.com homepage; sits behind the words */
+.pen-circle {
+  position: relative;
+  display: inline-block;
+  margin-inline: 0.12em;
+  white-space: nowrap;
+}
+
+.pen-circle__mark {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 0.95em);
+  max-width: none;
+  height: 1.75em;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  pointer-events: none;
 }
 
 /* Differentiators: navy band with lime ribbons */
@@ -312,6 +334,20 @@ ol {
   padding: 112px 0;
   background: var(--navy-dark);
   color: #fff;
+}
+
+.usps__title {
+  margin: 0 0 56px;
+  font-size: clamp(30px, 4.2vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.usps__audience {
+  color: var(--lime);
 }
 
 .usps__list {
@@ -359,52 +395,99 @@ ol {
   letter-spacing: -0.01em;
 }
 
-/* Marquee: scrolling headline over the S mark */
-.marquee {
+/* A better standard: heading and three cards from synemi.com/about */
+.standard {
   position: relative;
-  overflow: hidden;
-  padding: 84px 0;
-  background: var(--ivory);
+  margin-top: 72px;
+  padding: 96px max(var(--gutter), calc((100% - var(--wrap)) / 2)) 0;
+  color: #fff;
 }
 
-.marquee__mark {
+/* Navy panel runs off the left edge; the cards hang below it onto white */
+.standard__panel {
   position: absolute;
-  left: -30px;
-  top: 50%;
-  width: 250px;
-  transform: translateY(-50%);
-  color: var(--lime-wash);
+  z-index: -1;
+  inset: 0 var(--inset) 130px 0;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--navy-dark);
 }
 
-.marquee__track {
-  position: relative;
-  display: flex;
-  width: max-content;
-  animation: marquee 48s linear infinite;
-}
-
-.marquee__item {
-  padding-right: 0.7em;
-  font-size: clamp(38px, 5.2vw, 72px);
+.standard__title {
+  max-width: 12.1em;
+  font-size: clamp(30px, 4.2vw, 56px);
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
 }
 
-.marquee__callout {
+.standard__callout {
+  display: inline-block;
+  margin: -0.5em 0.12em -0.5em 0;
   font-family: 'Rock Salt', cursive;
-  font-size: 0.78em;
+  font-size: 0.84em;
   font-weight: 400;
+  line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;
-  color: var(--viridian);
+  color: var(--green-light);
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+.standard__cards {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr 1fr;
+  gap: 28px;
+  align-items: end;
+  margin: 56px 0 0;
+  padding: 0 0 0 9%;
+  list-style: none;
+}
+
+.standard__card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: 540px;
+  padding: 32px 28px;
+  border-radius: 40px;
+  background: var(--green-light);
+}
+
+.standard__card:first-child {
+  min-height: 580px;
+}
+
+.standard__card--photo::after {
+  content: '';
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(rgba(0, 20, 40, 0), rgba(0, 20, 40, 0.88) 70%);
+}
+
+.standard__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.standard__text {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.standard__accent {
+  color: var(--navy-dark);
+}
+
+.standard__card--photo .standard__accent {
+  color: var(--lime);
 }
 
 /* Book a call: the blue CTA card */
@@ -449,11 +532,12 @@ ol {
   color: var(--lime);
 }
 
+/* Sweeps out from "call" and points right, at the calendar beside it */
 .book__arrow {
-  width: 58px;
-  margin: 20px 0 0 150px;
+  width: 62px;
+  margin: 12px 0 0 170px;
   color: var(--lime);
-  transform: rotate(-28deg);
+  transform: scaleY(-1) rotate(-84deg);
 }
 
 .cal {
@@ -662,8 +746,35 @@ ol {
     padding: 88px 0;
   }
 
+  .usps__title {
+    margin-bottom: 40px;
+  }
+
   .usps__list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Cards swipe sideways, as on synemi.com */
+  .standard__cards {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .standard__cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .standard__card,
+  .standard__card:first-child {
+    flex: 0 0 340px;
+    min-height: 480px;
+    scroll-snap-align: start;
   }
 
   .book__card {
@@ -756,6 +867,10 @@ ol {
     padding: 56px 0;
   }
 
+  .usps__title {
+    margin-bottom: 32px;
+  }
+
   .usps__list {
     gap: 16px;
   }
@@ -774,13 +889,25 @@ ol {
     font-size: 20px;
   }
 
-  .marquee {
-    padding: 48px 0;
+  .standard {
+    margin-block: 24px 40px;
+    padding-top: 56px;
   }
 
-  .marquee__mark {
-    left: -40px;
-    width: 150px;
+  .standard__panel {
+    right: 0;
+    bottom: 90px;
+    border-radius: 0;
+  }
+
+  .standard__cards {
+    margin-top: 32px;
+  }
+
+  .standard__card,
+  .standard__card:first-child {
+    flex-basis: 290px;
+    border-radius: 28px;
   }
 
   .book {
@@ -828,10 +955,6 @@ ol {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .marquee__track {
-    animation: none;
   }
 
   .btn,

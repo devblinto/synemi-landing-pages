@@ -13,10 +13,23 @@ const HERO = {
   insurance: HEADLINE,
   builders: HEADLINE,
 };
+// Headline above the three points: "Why ___ Choose Synemi" (Figma comment, Dec 2026).
+// Attorneys is the reviewer's wording; the other two follow it and need approval.
+const AUDIENCE = { attorneys: 'Attorneys', insurance: 'Insurance Pros', builders: 'Builders' };
+
 const headlineText = (h) => `${h.highlight} ${h.rest} ${h.callout}`;
 
 const INTRO =
   'Synemi is the first modern HOA management software platform that replaces the traditional management company with the clarity, transparency and flexibility that make it easy to run communities better.';
+
+// Brand name in green, plus the pen circle from synemi.com around "replaces" (where the Figma pin points).
+const introHtml = () =>
+  esc(INTRO)
+    .replace(/^Synemi/, '<span class="statement__brand">Synemi</span>')
+    .replace(
+      'replaces',
+      '<span class="pen-circle">replaces<img class="pen-circle__mark" src="../assets/pen-circle.svg" alt="" aria-hidden="true"></span>'
+    );
 
 const PAGES = {
   attorneys: [
@@ -98,7 +111,13 @@ function calendarDays() {
 
 const TIMES = ['9:00 AM', '9:30 AM', '10:00 AM', '11:30 AM', '1:00 PM', '2:30 PM'];
 
-const marqueeItem = `<span class="marquee__item">${esc(HEADLINE.highlight)} ${esc(HEADLINE.rest)} <span class="marquee__callout">${esc(HEADLINE.callout)}</span></span>`;
+// "A better standard" section: copy from synemi.com/about, chosen by Cami to replace the scrolling headline.
+// Photos are stills from the licensed stock clips (the ones on synemi.com are watermarked previews).
+const STANDARD = [
+  { photo: 'communities', html: 'Communities should <span class="standard__accent">own all of their data</span>, decisions, and financial visibility' },
+  { html: 'Managers should be able to build <span class="standard__accent">direct relationships with communities</span>, based on fit, capacity, and shared expectations.' },
+  { photo: 'partners', html: 'Service partners should be <span class="standard__accent">accessible</span>, not gate kept' },
+];
 
 const page = (slug, usps) => `<!DOCTYPE html>
 <html lang="en">
@@ -154,18 +173,19 @@ const page = (slug, usps) => `<!DOCTYPE html>
 
     <section class="statement">
       <div class="statement__card">
-        <p class="statement__text">${esc(INTRO).replace(/^Synemi/, '<span class="statement__brand">Synemi</span>')}</p>
+        <p class="statement__text">${introHtml()}</p>
       </div>
     </section>
 
-    <section class="usps" aria-label="Synemi differentiators">
+    <section class="usps" aria-labelledby="usps-title">
       <div class="wrap">
+        <h2 class="usps__title" id="usps-title">Why <span class="usps__audience">${esc(AUDIENCE[slug])}</span> Choose Synemi</h2>
         <ol class="usps__list">
 ${usps
   .map(
     (u, i) => `          <li class="usp">
             <span class="usp__num" aria-hidden="true">${i + 1}</span>
-            <h2 class="usp__lead"><span class="ribbon">${esc(u.lead)}</span></h2>
+            <h3 class="usp__lead"><span class="ribbon">${esc(u.lead)}</span></h3>
             <p class="usp__body">${esc(u.body)}</p>
           </li>`
   )
@@ -174,12 +194,17 @@ ${usps
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      ${S_MARK('marquee__mark')}
-      <div class="marquee__track">
-        ${Array(8).fill(marqueeItem).join('\n        ')}
-      </div>
-    </div>
+    <section class="standard" aria-labelledby="standard-title">
+      <div class="standard__panel" aria-hidden="true"></div>
+      <h2 class="standard__title" id="standard-title">We all deserve a <span class="standard__callout">Better</span> standard for community management.</h2>
+      <ul class="standard__cards" tabindex="0" aria-label="What we believe">
+${STANDARD.map(
+  (c) => `        <li class="standard__card${c.photo ? ' standard__card--photo' : ''}">
+${c.photo ? `          <img class="standard__photo" src="../assets/images/${c.photo}.jpg" width="864" height="1440" alt="" loading="lazy">\n` : ''}          <p class="standard__text">${c.html}</p>
+        </li>`
+).join('\n')}
+      </ul>
+    </section>
 
     <section class="book" id="book">
       <div class="book__card">
